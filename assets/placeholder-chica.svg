@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 1200" width="900" height="1200" role="img" aria-label="Placeholder: poner foto-chica.png">
+  <defs>
+    <pattern id="dots" width="14" height="14" patternUnits="userSpaceOnUse">
+      <circle cx="3" cy="3" r="2.2" fill="#181818" opacity=".28"/>
+    </pattern>
+  </defs>
+  <rect width="900" height="1200" fill="#DCD5C9"/>
+  <rect width="900" height="1200" fill="url(#dots)"/>
+  <rect x="34" y="34" width="832" height="1132" fill="none" stroke="#181818" stroke-width="6"/>
+  <path d="M160 1200c22-214 126-324 290-324s268 110 290 324Z" fill="#181818"/>
+  <circle cx="450" cy="510" r="212" fill="#181818"/>
+  <path d="M318 486c40-34 92-48 132-48 54 0 104 22 140 62-16-128-94-206-196-198-92 8-150 84-148 184 24-10 50-10 72 0Z" fill="#F4EFE6"/>
+  <path d="M450 700v180" stroke="#F4EFE6" stroke-width="10" opacity=".35"/>
+  <text x="450" y="120" text-anchor="middle" fill="#181818" font-family="Courier New, monospace" font-size="44" font-weight="bold" letter-spacing="8">FOTO CHICA</text>
+  <text x="450" y="1110" text-anchor="middle" fill="#181818" font-family="Courier New, monospace" font-size="30" letter-spacing="3">900 x 1200 · PNG TRANSPARENTE</text>
+  <text x="450" y="1160" text-anchor="middle" fill="#D91E36" font-family="Courier New, monospace" font-size="26" letter-spacing="2">REEMPLAZAME POR assets/foto-chica.png</text>
+</svg>

@@ -1,0 +1,246 @@
+<!doctype html>
+<!--
+  ============================================================
+  FOTOS — para reemplazar, pisá estos archivos en assets/ con
+  los MISMOS nombres y extensiones (no hace falta tocar el HTML):
+
+  assets/foto-chica.png  900 x 1200 px  | PNG con fondo transparente, blanco y negro alto contraste. Va en la "tira" tipo cabina.
+  assets/foto-1.jpg      1200 x 1200 px | JPG blanco y negro alto contraste, fondo BLANCO LISO. Va como recorte silueteado.
+  assets/foto-2.jpg      1000 x 1250 px | JPG blanco y negro alto contraste. Va en la Polaroid pegada con cinta.
+
+  Si preferís un recorte real para foto-1, podés subir un PNG transparente
+  con el mismo nombre base y cambiar la extensión en este archivo y en
+  assets/README.md. Mientras falten los archivos, se ven placeholders SVG.
+
+  RSVP — poné tu número con código 549 en WHATSAPP_NUMBER dentro de script.js
+  (ejemplo: 5491122334455). El invitado cae en tu chat con el mensaje listo;
+  cuando lo envía, te llega a tu WhatsApp. Sin backend, sin servidores.
+  ============================================================
+-->
+<html lang="es-AR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#F4EFE6">
+  <meta name="description" content="Abru cumple 23 — Pool Party. Sábado 19 de diciembre, 12:00 hs puntual. Malla y alcohol.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Abru cumple 23 — Pool Party">
+  <meta property="og:description" content="Sábado 19 de diciembre · 12:00 hs PUNTUAL. Traé malla y alcohol, aprovechamos el índice UV al máximo.">
+  <meta property="og:locale" content="es_AR">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Abru cumple 23 — Pool Party">
+  <meta name="twitter:description" content="Sábado 19 de diciembre · 12:00 hs PUNTUAL. Malla y alcohol.">
+
+  <title>Abru cumple 23 — Pool Party</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime&family=Playfair+Display:ital,wght@1,700;1,900&family=Special+Elite&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+
+  <noscript><style>.poster [data-stick]{opacity:1 !important}</style></noscript>
+</head>
+<body>
+  <!-- Grano de papel: ruido SVG inline, no imagen externa. -->
+  <svg class="grain-layer" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <filter id="paperGrain">
+      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feColorMatrix type="saturate" values="0"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#paperGrain)"/>
+  </svg>
+
+  <!-- Stickers propios en SVG, reutilizables con <use>. -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0" stop-color="#FBFDFF"/>
+        <stop offset=".45" stop-color="#BCCBD6"/>
+        <stop offset="1" stop-color="#7C8D9B"/>
+      </linearGradient>
+      <clipPath id="sunClip"><circle cx="60" cy="62" r="34"/></clipPath>
+    </defs>
+
+    <symbol id="ic-sparkle" viewBox="0 0 40 40">
+      <path d="M20 2c1.6 10.4 5.6 14.4 18 18-12.4 3.6-16.4 7.6-18 18-1.6-10.4-5.6-14.4-18-18C14.4 16.4 18.4 12.4 20 2Z" fill="currentColor"/>
+    </symbol>
+
+    <symbol id="ic-hat" viewBox="0 0 100 100">
+      <path d="M18 78 50 12l32 66Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M14 78h72c0 9-16 15-36 15s-36-6-36-15Z" fill="var(--cherry)" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="50" cy="9" r="9" fill="var(--cherry)" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="38" cy="54" r="5" fill="#fff"/>
+      <circle cx="59" cy="43" r="4.5" fill="#fff"/>
+      <circle cx="52" cy="67" r="3.5" fill="#fff"/>
+    </symbol>
+
+    <symbol id="ic-bowling" viewBox="0 0 100 100">
+      <circle cx="50" cy="52" r="39" fill="url(#silver)" stroke="var(--ink)" stroke-width="3"/>
+      <circle cx="37" cy="40" r="7" fill="#5F6F7C"/>
+      <circle cx="59" cy="36" r="7" fill="#5F6F7C"/>
+      <circle cx="49" cy="59" r="7" fill="#5F6F7C"/>
+      <path d="M21 65c8 15 25 23 42 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+    </symbol>
+
+    <symbol id="ic-sun" viewBox="0 0 120 120">
+      <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+        <path d="M60 6v13M60 105v13M4 62h13M103 62h13M19 21l9 9M92 94l9 9M101 21l-9 9M28 94l-9 9"/>
+      </g>
+      <circle cx="60" cy="62" r="34" fill="var(--pink)" stroke="var(--ink)" stroke-width="3"/>
+      <g clip-path="url(#sunClip)" fill="var(--paper)">
+        <rect x="24" y="72" width="72" height="3"/>
+        <rect x="24" y="81" width="72" height="4"/>
+        <rect x="24" y="91" width="72" height="6"/>
+      </g>
+    </symbol>
+
+    <symbol id="ic-drink" viewBox="0 0 100 120">
+      <path d="M16 24h68L50 70Z" fill="var(--sky)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 70v28M32 104h36" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
+      <path d="M62 12 74 43" fill="none" stroke="var(--cherry)" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="57" cy="31" r="7" fill="var(--cherry)" stroke="var(--ink)" stroke-width="2"/>
+    </symbol>
+  </svg>
+
+  <main class="poster" id="poster">
+    <div class="tape tape--top" aria-hidden="true"></div>
+
+    <header class="hero">
+      <p class="eyebrow" data-stick style="--i:0">
+        Sábado 19 · diciembre 2026
+        <svg class="marker-underline" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c48-6 112-8 232-4" pathLength="100"/></svg>
+      </p>
+
+      <h1 class="hero__title">
+        <span class="hero__name" data-stick style="--i:1">Abru's</span>
+        <button class="hero__num" id="num23" type="button" data-stick style="--i:2" aria-label="Número 23. Tocá para largar confeti.">23</button>
+      </h1>
+
+      <p class="ransom" aria-label="Pool party" data-stick style="--i:3">
+        <span aria-hidden="true">P</span><span aria-hidden="true">O</span><span aria-hidden="true">O</span><span aria-hidden="true">L</span>
+        <span class="ransom__gap" aria-hidden="true"></span>
+        <span aria-hidden="true">P</span><span aria-hidden="true">A</span><span aria-hidden="true">R</span><span aria-hidden="true">T</span><span aria-hidden="true">Y</span>
+      </p>
+    </header>
+
+    <section class="collage" aria-label="Fotos y recortes del collage">
+      <svg class="sticker sticker--sun float-slow" viewBox="0 0 120 120" data-stick style="--i:4" aria-hidden="true"><use href="#ic-sun"/></svg>
+      <svg class="sticker sticker--spark-a float-fast" viewBox="0 0 40 40" data-stick style="--i:5" aria-hidden="true"><use href="#ic-sparkle"/></svg>
+      <svg class="sticker sticker--spark-b float-slow" viewBox="0 0 40 40" data-stick style="--i:6" aria-hidden="true"><use href="#ic-sparkle"/></svg>
+      <svg class="sticker sticker--drink" viewBox="0 0 100 120" data-stick style="--i:7" aria-hidden="true"><use href="#ic-drink"/></svg>
+
+      <button class="photo photo--strip" type="button" data-stick style="--i:8" aria-pressed="false" aria-label="Foto tira. Tocá para ver la nota escrita a mano.">
+        <span class="photo__frame">
+          <img src="assets/foto-chica.png" data-fallback="assets/placeholder-chica.svg" alt="Retrato en blanco y negro de la cumpleañera" width="900" height="1200">
+          <span class="photo__perf" aria-hidden="true"></span>
+          <span class="photo__stamp" aria-hidden="true">Abru · 23</span>
+        </span>
+        <span class="photo__note">yo eligiendo la malla 💅</span>
+      </button>
+
+      <button class="photo photo--cutout" type="button" data-stick style="--i:9" aria-pressed="false" aria-label="Foto recortada. Tocá para ver la nota escrita a mano.">
+        <span class="photo__cut">
+          <img src="assets/foto-1.jpg" data-fallback="assets/placeholder-1.svg" alt="Foto en blanco y negro recortada" width="1200" height="1200">
+        </span>
+        <svg class="sticker sticker--hat" viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-hat"/></svg>
+        <span class="photo__note">modo lagartija activado</span>
+      </button>
+
+      <button class="photo photo--polaroid" type="button" data-stick style="--i:10" aria-pressed="false" aria-label="Polaroid. Tocá para ver la nota escrita a mano.">
+        <span class="photo__frame">
+          <img src="assets/foto-2.jpg" data-fallback="assets/placeholder-2.svg" alt="Polaroid en blanco y negro" width="1000" height="1250">
+        </span>
+        <span class="photo__note">anteriores 22, sobrevivimos</span>
+      </button>
+
+      <button class="sticker sticker--bowling bounce-slow" id="bowling" type="button" data-stick style="--i:11" aria-label="Bola de boliche. Tocá para largar confeti.">
+        <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-bowling"/></svg>
+      </button>
+    </section>
+
+    <section class="info" data-stick style="--i:12" aria-label="Datos del evento">
+      <div class="info__grid">
+        <p class="info__line"><span class="info__key">CUÁNDO</span><strong>Sábado 19 de diciembre</strong></p>
+        <p class="info__line"><span class="info__key">HORA</span><strong>12:00 hs PUNTUAL</strong></p>
+      </div>
+
+      <p class="highlight-note">
+        Tienen que estar a las 12 hs así aprovechamos el índice UV al máximo
+        <svg class="marker-circle" viewBox="0 0 340 130" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M328 44c-30-30-105-43-184-36C78 16 22 34 12 68c-9 30 26 52 88 55 74 4 168-6 218-29 14-7 19-24 10-50" pathLength="100"/>
+          <path d="M320 51c-34-24-100-34-176-28-71 6-118 23-121 49" pathLength="100" opacity=".5"/>
+        </svg>
+      </p>
+
+      <p class="info__bring"><span class="info__key">QUÉ TRAER (OBLIGATORIO)</span> Malla y alcohol.</p>
+    </section>
+
+    <section class="ticket" data-stick style="--i:13" aria-label="Cuenta regresiva e índice UV">
+      <div class="ticket__head">
+        <span>ETIQUETA TÉRMICA Nº 23</span>
+        <span id="ticketStatus">EN CAMINO</span>
+      </div>
+
+      <p class="ticket__sub">FALTAN</p>
+      <div class="countdown" role="timer" aria-label="Tiempo restante para el evento">
+        <div class="countdown__cell"><span class="countdown__num" id="cdDays">--</span><span class="countdown__label">DÍAS</span></div>
+        <div class="countdown__cell"><span class="countdown__num" id="cdHours">--</span><span class="countdown__label">HORAS</span></div>
+        <div class="countdown__cell"><span class="countdown__num" id="cdMins">--</span><span class="countdown__label">MIN</span></div>
+        <div class="countdown__cell"><span class="countdown__num" id="cdSecs">--</span><span class="countdown__label">SEG</span></div>
+      </div>
+
+      <div class="uv">
+        <div class="uv__top"><span>ÍNDICE UV</span><strong>11+ EXTREMO</strong></div>
+        <div class="uv__bar" aria-hidden="true">
+          <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+        </div>
+        <p class="uv__note">modo lagartija · no olvides el protector</p>
+      </div>
+    </section>
+
+    <section class="checklist" data-stick style="--i:14" aria-label="Checklist de lo que tenés que traer">
+      <h2 class="checklist__title">Checklist de supervivencia</h2>
+
+      <button class="check-item" type="button" aria-pressed="false">
+        <svg class="check-box" viewBox="0 0 40 40" aria-hidden="true">
+          <path class="check-box__box" d="M6 7c10-2 21-2 29 0 2 10 2 20 0 27-10 2-21 2-29 0C4 24 4 15 6 7Z" pathLength="100"/>
+          <path class="check-box__mark" d="M9 21c5 0 8 6 10 10 5-9 9-14 14-19" pathLength="100"/>
+        </svg>
+        <span class="check-item__label">Malla</span>
+      </button>
+
+      <button class="check-item" type="button" aria-pressed="false">
+        <svg class="check-box" viewBox="0 0 40 40" aria-hidden="true">
+          <path class="check-box__box" d="M6 7c10-2 21-2 29 0 2 10 2 20 0 27-10 2-21 2-29 0C4 24 4 15 6 7Z" pathLength="100"/>
+          <path class="check-box__mark" d="M9 21c5 0 8 6 10 10 5-9 9-14 14-19" pathLength="100"/>
+        </svg>
+        <span class="check-item__label">Alcohol</span>
+      </button>
+
+      <p class="pase" id="pase" role="status">Listo, ya tenés pase libre a la pile</p>
+    </section>
+
+    <section class="actions" data-stick style="--i:15" aria-label="Ubicación y confirmación">
+      <a class="btn btn--maps" href="https://www.google.com/maps?q=-34.3558536,-58.8622600&amp;entry=gps&amp;lucs=,94259549,94275415,94284487,94224825,94227247,94227248,94231188,94280568,47071704,47069508,94218641,94282134,94203019,47084304,94286869&amp;g_ep=CAISEjI1LjQ3LjAuODMzNTQyOTMwMBgAINeCAyqHASw5NDI1OTU0OSw5NDI3NTQxNSw5NDI4NDQ4Nyw5NDIyNDgyNSw5NDIyNzI0Nyw5NDIyNzI0OCw5NDIzMTE4OCw5NDI4MDU2OCw0NzA3MTcwNCw0NzA2OTUwOCw5NDIxODY0MSw5NDI4MjEzNCw5NDIwMzAxOSw0NzA4NDMwNCw5NDI4Njg2OUICQVI%3D&amp;skid=0115b0b5-5227-4253-8e62-c6d3d20d5289&amp;g_st=iw" target="_blank" rel="noopener noreferrer">
+        <span aria-hidden="true">📍</span> Ver ubicación en Maps
+      </a>
+
+      <a class="btn btn--rsvp" id="rsvp" href="#" target="_blank" rel="noopener noreferrer">
+        Confirmar asistencia
+        <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-sparkle"/></svg>
+      </a>
+      <p class="actions__hint">Te abre el chat con el mensaje listo: solo dale enviar.</p>
+    </section>
+
+    <footer class="footer" data-stick style="--i:16">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-sparkle"/></svg>
+      Abru · 23 · malla y alcohol
+      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-sparkle"/></svg>
+    </footer>
+  </main>
+
+  <div class="confetti-layer" id="confettiLayer" aria-hidden="true"></div>
+  <script src="script.js" defer></script>
+</body>
+</html>
