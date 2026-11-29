@@ -1,63 +1,78 @@
 <!doctype html>
 <!--
   ============================================================
-  FOTOS — para reemplazar, pisá estos archivos en assets/ con
-  los MISMOS nombres y extensiones (no hace falta tocar el HTML):
+  ABRU'S 23 — POOL PARTY
 
-  assets/foto-chica.png  900 x 1200 px  | PNG con fondo transparente, blanco y negro alto contraste. Va en la "tira" tipo cabina.
-  assets/foto-1.jpg      1200 x 1200 px | JPG blanco y negro alto contraste, fondo BLANCO LISO. Va como recorte silueteado.
-  assets/foto-2.jpg      1000 x 1250 px | JPG blanco y negro alto contraste. Va en la Polaroid pegada con cinta.
+  FOTOS: pisá estos archivos en assets/ con los MISMOS nombres.
+  - assets/foto-chica.png   900 x 1200  | tira izquierda
+  - assets/foto-1.jpg      1200 x 1200  | recorte central
+  - assets/foto-2.jpg      1000 x 1250  | polaroid abajo
 
-  Si preferís un recorte real para foto-1, podés subir un PNG transparente
-  con el mismo nombre base y cambiar la extensión en este archivo y en
-  assets/README.md. Mientras falten los archivos, se ven placeholders SVG.
+  GLOBOS 23: hoy son un SVG con gradientes dorados inline.
+  Si después querés usar tu propia imagen, poné el archivo en
+  assets/globos-23.png (sugerido: 1200 x 1000 px, fondo
+  transparente) y descomentá el <img class="globos__png"> que
+  está al lado del botón #num23. No hace falta tocar nada más.
 
-  RSVP — poné tu número con código 549 en WHATSAPP_NUMBER dentro de script.js
-  (ejemplo: 5491122334455). El invitado cae en tu chat con el mensaje listo;
-  cuando lo envía, te llega a tu WhatsApp. Sin backend, sin servidores.
+  WHATSAPP: el botón abre https://wa.me/?text=... con el mensaje
+  precargado; el invitado elige el contacto y aprieta enviar.
+  Sin backend, sin número hardcodeado.
   ============================================================
 -->
 <html lang="es-AR">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#F4EFE6">
-  <meta name="description" content="Abru cumple 23 — Pool Party. Sábado 19 de diciembre, 12:00 hs puntual. Malla y alcohol.">
+  <meta name="theme-color" content="#F5F1E8">
+  <meta name="description" content="Abru cumple 23 — Pool Party. Sábado 19 de diciembre, 12:00 hs. Traé malla y alcohol. Índice UV bien heavy.">
 
   <meta property="og:type" content="website">
   <meta property="og:title" content="Abru cumple 23 — Pool Party">
-  <meta property="og:description" content="Sábado 19 de diciembre · 12:00 hs PUNTUAL. Traé malla y alcohol, aprovechamos el índice UV al máximo.">
+  <meta property="og:description" content="Sábado 19 de diciembre · 12:00 hs. Traé malla y alcohol, aprovechamos el índice UV bien heavy.">
   <meta property="og:locale" content="es_AR">
   <meta name="twitter:card" content="summary">
   <meta name="twitter:title" content="Abru cumple 23 — Pool Party">
-  <meta name="twitter:description" content="Sábado 19 de diciembre · 12:00 hs PUNTUAL. Malla y alcohol.">
+  <meta name="twitter:description" content="Sábado 19 de diciembre · 12:00 hs. Malla y alcohol.">
 
   <title>Abru cumple 23 — Pool Party</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Courier+Prime&family=Playfair+Display:ital,wght@1,700;1,900&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Courier+Prime&family=Montserrat:wght@600;800;900&family=Playfair+Display:wght@700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 
   <noscript><style>.poster [data-stick]{opacity:1 !important}</style></noscript>
 </head>
 <body>
-  <!-- Grano de papel: ruido SVG inline, no imagen externa. -->
+  <!-- Grano suave de papel, SVG inline. -->
   <svg class="grain-layer" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <filter id="paperGrain">
-      <feTurbulence type="fractalNoise" baseFrequency="0.82" numOctaves="3" stitchTiles="stitch"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" stitchTiles="stitch"/>
       <feColorMatrix type="saturate" values="0"/>
     </filter>
     <rect width="100%" height="100%" filter="url(#paperGrain)"/>
   </svg>
 
-  <!-- Stickers propios en SVG, reutilizables con <use>. -->
+  <!-- Stickers SVG propios, reutilizables con <use>. -->
   <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <linearGradient id="silver" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0" stop-color="#FBFDFF"/>
-        <stop offset=".45" stop-color="#BCCBD6"/>
-        <stop offset="1" stop-color="#7C8D9B"/>
+        <stop offset="0" stop-color="#FFFFFF"/>
+        <stop offset=".45" stop-color="#D8DEE3"/>
+        <stop offset="1" stop-color="#9AA6AE"/>
+      </linearGradient>
+      <linearGradient id="foilGold" x1="0" y1="0" x2=".85" y2="1">
+        <stop offset="0" stop-color="#FFF83F"/>
+        <stop offset=".28" stop-color="#FFCD54"/>
+        <stop offset=".52" stop-color="#D49B2A"/>
+        <stop offset=".72" stop-color="#FFF83F"/>
+        <stop offset="1" stop-color="#8C5E12"/>
+      </linearGradient>
+      <linearGradient id="foilGloss" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#FFFFFF" stop-opacity=".92"/>
+        <stop offset=".36" stop-color="#FFFFFF" stop-opacity=".05"/>
+        <stop offset=".64" stop-color="#FFFFFF" stop-opacity="0"/>
+        <stop offset="1" stop-color="#FFFFFF" stop-opacity=".38"/>
       </linearGradient>
       <clipPath id="sunClip"><circle cx="60" cy="62" r="34"/></clipPath>
     </defs>
@@ -66,29 +81,71 @@
       <path d="M20 2c1.6 10.4 5.6 14.4 18 18-12.4 3.6-16.4 7.6-18 18-1.6-10.4-5.6-14.4-18-18C14.4 16.4 18.4 12.4 20 2Z" fill="currentColor"/>
     </symbol>
 
+    <symbol id="ic-star" viewBox="0 0 24 24">
+      <path d="M12 1.5l3.3 6.8 7.5 1.1-5.4 5.3 1.3 7.4L12 18.4l-6.7 3.7 1.3-7.4-5.4-5.3 7.5-1.1z" fill="currentColor" stroke="#1A1A1A" stroke-width="1" stroke-linejoin="round"/>
+      <circle cx="10" cy="8.5" r="1.1" fill="#FFFFFF" opacity=".9"/>
+      <circle cx="14.5" cy="12" r=".8" fill="#FFFFFF" opacity=".8"/>
+      <circle cx="11" cy="15" r=".6" fill="#FFFFFF" opacity=".7"/>
+    </symbol>
+
+    <symbol id="ic-kiss" viewBox="0 0 60 42">
+      <path d="M30 5C24-1 14 0 9 7 3 15 11 25 30 39c19-14 27-24 21-32C46 0 36-1 30 5Z" fill="currentColor" stroke="#1A1A1A" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M11 12c7-4 13-3 19 3 6-6 12-7 19-3" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
+      <circle cx="23" cy="24" r="1.3" fill="#FFFFFF" opacity=".5"/>
+    </symbol>
+
+    <symbol id="ic-bunting" viewBox="0 0 300 42">
+      <path d="M2 9c72 19 156 19 296 0" fill="none" stroke="#1A1A1A" stroke-width="2"/>
+      <g stroke="#1A1A1A" stroke-width="1.6" stroke-linejoin="round">
+        <path d="M18 13 48 15 33 38Z" fill="#2391FF"/>
+        <path d="M62 16 92 17 77 40Z" fill="#FFF83F"/>
+        <path d="M106 18 136 18 121 41Z" fill="#F70063"/>
+        <path d="M150 18 180 17 165 40Z" fill="#FFCD54"/>
+        <path d="M194 17 224 15 209 38Z" fill="#2391FF"/>
+        <path d="M238 15 268 13 253 36Z" fill="#FFF83F"/>
+      </g>
+    </symbol>
+
+    <symbol id="ic-sunglasses" viewBox="0 0 120 52">
+      <path d="M4 17h112" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      <rect x="9" y="17" width="44" height="28" rx="13" fill="#2391FF" stroke="#1A1A1A" stroke-width="3.5"/>
+      <rect x="67" y="17" width="44" height="28" rx="13" fill="#2391FF" stroke="#1A1A1A" stroke-width="3.5"/>
+      <path d="M53 25h14" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M17 23 31 30" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+      <path d="M75 23 89 30" stroke="#FFFFFF" stroke-width="3.5" stroke-linecap="round" opacity=".8"/>
+    </symbol>
+
+    <symbol id="ic-beer" viewBox="0 0 100 120">
+      <path d="M26 42h47l-6 66H32Z" fill="#FFCD54" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M26 42c0-11 10-15 23-15s23 4 23 15c-6-5-11-2-15 2-5-6-11-6-15 0-5-4-10-7-16-2Z" fill="#FFFFFF" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M73 56h11c13 0 13 30-2 30H71" fill="none" stroke="#1A1A1A" stroke-width="3.5"/>
+      <path d="M42 56v40M52 54v42" stroke="#FFF83F" stroke-width="4" opacity=".75" stroke-linecap="round"/>
+    </symbol>
+
     <symbol id="ic-hat" viewBox="0 0 100 100">
-      <path d="M18 78 50 12l32 66Z" fill="var(--pink)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M14 78h72c0 9-16 15-36 15s-36-6-36-15Z" fill="var(--cherry)" stroke="var(--ink)" stroke-width="3"/>
-      <circle cx="50" cy="9" r="9" fill="var(--cherry)" stroke="var(--ink)" stroke-width="3"/>
-      <circle cx="38" cy="54" r="5" fill="#fff"/>
-      <circle cx="59" cy="43" r="4.5" fill="#fff"/>
-      <circle cx="52" cy="67" r="3.5" fill="#fff"/>
+      <path d="M18 78 50 12l32 66Z" fill="#2391FF" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M14 78h72c0 9-16 15-36 15s-36-6-36-15Z" fill="#F70063" stroke="#1A1A1A" stroke-width="3"/>
+      <circle cx="50" cy="9" r="9" fill="#FFF83F" stroke="#1A1A1A" stroke-width="3"/>
+      <circle cx="38" cy="54" r="5" fill="#FFFFFF"/>
+      <circle cx="59" cy="43" r="4.5" fill="#FFFFFF"/>
+      <circle cx="52" cy="67" r="3.5" fill="#FFFFFF"/>
     </symbol>
 
     <symbol id="ic-bowling" viewBox="0 0 100 100">
-      <circle cx="50" cy="52" r="39" fill="url(#silver)" stroke="var(--ink)" stroke-width="3"/>
-      <circle cx="37" cy="40" r="7" fill="#5F6F7C"/>
-      <circle cx="59" cy="36" r="7" fill="#5F6F7C"/>
-      <circle cx="49" cy="59" r="7" fill="#5F6F7C"/>
-      <path d="M21 65c8 15 25 23 42 18" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" opacity=".7"/>
+      <circle cx="50" cy="52" r="39" fill="url(#silver)" stroke="#1A1A1A" stroke-width="3"/>
+      <circle cx="37" cy="40" r="7" fill="#1A1A1A"/>
+      <circle cx="59" cy="36" r="7" fill="#1A1A1A"/>
+      <circle cx="49" cy="59" r="7" fill="#1A1A1A"/>
+      <path d="M21 65c8 15 25 23 42 18" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".85"/>
+      <path d="M28 26c6-7 14-11 23-12" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" opacity=".9"/>
     </symbol>
 
     <symbol id="ic-sun" viewBox="0 0 120 120">
-      <g stroke="var(--ink)" stroke-width="3" stroke-linecap="round">
+      <g stroke="#1A1A1A" stroke-width="3" stroke-linecap="round">
         <path d="M60 6v13M60 105v13M4 62h13M103 62h13M19 21l9 9M92 94l9 9M101 21l-9 9M28 94l-9 9"/>
       </g>
-      <circle cx="60" cy="62" r="34" fill="var(--pink)" stroke="var(--ink)" stroke-width="3"/>
-      <g clip-path="url(#sunClip)" fill="var(--paper)">
+      <circle cx="60" cy="62" r="34" fill="#FFF83F" stroke="#1A1A1A" stroke-width="3"/>
+      <g clip-path="url(#sunClip)" fill="#F70063">
         <rect x="24" y="72" width="72" height="3"/>
         <rect x="24" y="81" width="72" height="4"/>
         <rect x="24" y="91" width="72" height="6"/>
@@ -96,10 +153,34 @@
     </symbol>
 
     <symbol id="ic-drink" viewBox="0 0 100 120">
-      <path d="M16 24h68L50 70Z" fill="var(--sky)" stroke="var(--ink)" stroke-width="3" stroke-linejoin="round"/>
-      <path d="M50 70v28M32 104h36" fill="none" stroke="var(--ink)" stroke-width="4" stroke-linecap="round"/>
-      <path d="M62 12 74 43" fill="none" stroke="var(--cherry)" stroke-width="4" stroke-linecap="round"/>
-      <circle cx="57" cy="31" r="7" fill="var(--cherry)" stroke="var(--ink)" stroke-width="2"/>
+      <path d="M16 24h68L50 70Z" fill="#2391FF" stroke="#1A1A1A" stroke-width="3" stroke-linejoin="round"/>
+      <path d="M50 70v28M32 104h36" fill="none" stroke="#1A1A1A" stroke-width="4" stroke-linecap="round"/>
+      <path d="M62 12 74 43" fill="none" stroke="#F70063" stroke-width="4" stroke-linecap="round"/>
+      <circle cx="57" cy="31" r="7" fill="#F70063" stroke="#1A1A1A" stroke-width="2"/>
+    </symbol>
+
+    <symbol id="ic-pin" viewBox="0 0 40 40">
+      <path d="M20 3C12 3 6 9 6 17c0 10 14 20 14 20s14-10 14-20C34 9 28 3 20 3Z" fill="#F70063" stroke="#1A1A1A" stroke-width="2"/>
+      <circle cx="20" cy="17" r="5.5" fill="#FFFFFF"/>
+    </symbol>
+
+    <symbol id="ic-globos" viewBox="0 0 330 270">
+      <g transform="rotate(-9 92 140)">
+        <text x="4" y="196" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="190" fill="url(#foilGold)" stroke="#8C5E12" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">2</text>
+        <text x="4" y="196" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="190" fill="url(#foilGloss)">2</text>
+        <path d="M40 62c15-15 38-19 57-8" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+        <circle cx="105" cy="66" r="6" fill="#FFFFFF" opacity=".95"/>
+        <path d="M78 200l13 17-24 1Z" fill="#D49B2A" stroke="#8C5E12" stroke-width="3"/>
+        <path d="M80 217c-16 18-12 33-4 47" fill="none" stroke="#8C5E12" stroke-width="3" stroke-linecap="round"/>
+      </g>
+      <g transform="translate(148 8) rotate(8 86 140)">
+        <text x="4" y="196" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="190" fill="url(#foilGold)" stroke="#8C5E12" stroke-width="9" stroke-linejoin="round" paint-order="stroke fill">3</text>
+        <text x="4" y="196" font-family="Montserrat, Arial Black, sans-serif" font-weight="900" font-size="190" fill="url(#foilGloss)">3</text>
+        <path d="M42 62c15-14 36-17 54-7" fill="none" stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" opacity=".85"/>
+        <circle cx="104" cy="66" r="6" fill="#FFFFFF" opacity=".95"/>
+        <path d="M80 200l13 17-24 1Z" fill="#D49B2A" stroke="#8C5E12" stroke-width="3"/>
+        <path d="M82 217c-16 18-12 33-4 47" fill="none" stroke="#8C5E12" stroke-width="3" stroke-linecap="round"/>
+      </g>
     </symbol>
   </svg>
 
@@ -107,81 +188,94 @@
     <div class="tape tape--top" aria-hidden="true"></div>
 
     <header class="hero">
-      <p class="eyebrow" data-stick style="--i:0">
-        Sábado 19 · diciembre 2026
-        <svg class="marker-underline" viewBox="0 0 240 14" preserveAspectRatio="none" aria-hidden="true"><path d="M3 9c48-6 112-8 232-4" pathLength="100"/></svg>
+      <svg class="deco deco--bunting" viewBox="0 0 300 42" data-stick style="--i:0" aria-hidden="true"><use href="#ic-bunting"/></svg>
+
+      <p class="kicker" data-stick style="--i:1">
+        Abru cumple
+        <svg class="marker-underline" viewBox="0 0 180 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8c42-5 96-6 174-3" pathLength="100"/></svg>
       </p>
 
       <h1 class="hero__title">
-        <span class="hero__name" data-stick style="--i:1">Abru's</span>
-        <button class="hero__num" id="num23" type="button" data-stick style="--i:2" aria-label="Número 23. Tocá para largar confeti.">23</button>
+        <span class="ransom" aria-label="Pool party" data-stick style="--i:2">
+          <span class="ransom__word">
+            <span class="cut cut--blue sans">P</span><span class="cut cut--yellow serif">O</span><span class="cut cut--gold sans">O</span><span class="cut cut--pink serif">L</span>
+          </span>
+          <span class="ransom__word">
+            <span class="cut cut--pink sans">P</span><span class="cut cut--blue serif">A</span><span class="cut cut--yellow sans">R</span><span class="cut cut--gold serif">T</span><span class="cut cut--blue sans">Y</span>
+          </span>
+        </span>
       </h1>
 
-      <p class="ransom" aria-label="Pool party" data-stick style="--i:3">
-        <span aria-hidden="true">P</span><span aria-hidden="true">O</span><span aria-hidden="true">O</span><span aria-hidden="true">L</span>
-        <span class="ransom__gap" aria-hidden="true"></span>
-        <span aria-hidden="true">P</span><span aria-hidden="true">A</span><span aria-hidden="true">R</span><span aria-hidden="true">T</span><span aria-hidden="true">Y</span>
-      </p>
+      <svg class="deco deco--star-top" viewBox="0 0 24 24" data-stick style="--i:3" aria-hidden="true"><use href="#ic-star"/></svg>
+      <svg class="deco deco--kiss-top" viewBox="0 0 60 42" data-stick style="--i:4" aria-hidden="true"><use href="#ic-kiss"/></svg>
     </header>
 
-    <section class="collage" aria-label="Fotos y recortes del collage">
-      <svg class="sticker sticker--sun float-slow" viewBox="0 0 120 120" data-stick style="--i:4" aria-hidden="true"><use href="#ic-sun"/></svg>
-      <svg class="sticker sticker--spark-a float-fast" viewBox="0 0 40 40" data-stick style="--i:5" aria-hidden="true"><use href="#ic-sparkle"/></svg>
-      <svg class="sticker sticker--spark-b float-slow" viewBox="0 0 40 40" data-stick style="--i:6" aria-hidden="true"><use href="#ic-sparkle"/></svg>
-      <svg class="sticker sticker--drink" viewBox="0 0 100 120" data-stick style="--i:7" aria-hidden="true"><use href="#ic-drink"/></svg>
+    <section class="collage" aria-label="Fotos y globos del collage">
+      <svg class="deco deco--star-left float-slow" viewBox="0 0 24 24" data-stick style="--i:5" aria-hidden="true"><use href="#ic-star"/></svg>
+      <svg class="deco deco--star-mid float-fast" viewBox="0 0 40 40" data-stick style="--i:6" aria-hidden="true"><use href="#ic-sparkle"/></svg>
+      <svg class="deco deco--star-right float-slow" viewBox="0 0 24 24" data-stick style="--i:7" aria-hidden="true"><use href="#ic-star"/></svg>
+      <svg class="deco deco--sun float-slow" viewBox="0 0 120 120" data-stick style="--i:8" aria-hidden="true"><use href="#ic-sun"/></svg>
+      <svg class="deco deco--drink" viewBox="0 0 100 120" data-stick style="--i:9" aria-hidden="true"><use href="#ic-drink"/></svg>
+      <svg class="deco deco--beer" viewBox="0 0 100 120" data-stick style="--i:10" aria-hidden="true"><use href="#ic-beer"/></svg>
 
-      <button class="photo photo--strip" type="button" data-stick style="--i:8" aria-pressed="false" aria-label="Foto tira. Tocá para ver la nota escrita a mano.">
+      <button class="photo photo--strip" type="button" data-stick style="--i:11" aria-pressed="false" aria-label="Foto tira. Tocá para ver la nota.">
         <span class="photo__frame">
           <img src="assets/foto-chica.png" data-fallback="assets/placeholder-chica.svg" alt="Retrato en blanco y negro de la cumpleañera" width="900" height="1200">
           <span class="photo__perf" aria-hidden="true"></span>
           <span class="photo__stamp" aria-hidden="true">Abru · 23</span>
         </span>
-        <span class="photo__note">yo eligiendo la malla 💅</span>
+        <span class="photo__note">yo eligiendo la malla</span>
       </button>
 
-      <button class="photo photo--cutout" type="button" data-stick style="--i:9" aria-pressed="false" aria-label="Foto recortada. Tocá para ver la nota escrita a mano.">
+      <button class="photo photo--cutout" type="button" data-stick style="--i:12" aria-pressed="false" aria-label="Foto recortada. Tocá para ver la nota.">
         <span class="photo__cut">
           <img src="assets/foto-1.jpg" data-fallback="assets/placeholder-1.svg" alt="Foto en blanco y negro recortada" width="1200" height="1200">
         </span>
-        <svg class="sticker sticker--hat" viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-hat"/></svg>
+        <svg class="deco deco--hat" viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-hat"/></svg>
+        <svg class="deco deco--shades" viewBox="0 0 120 52" aria-hidden="true"><use href="#ic-sunglasses"/></svg>
         <span class="photo__note">modo lagartija activado</span>
       </button>
 
-      <button class="photo photo--polaroid" type="button" data-stick style="--i:10" aria-pressed="false" aria-label="Polaroid. Tocá para ver la nota escrita a mano.">
+      <button class="photo photo--polaroid" type="button" data-stick style="--i:13" aria-pressed="false" aria-label="Polaroid. Tocá para ver la nota.">
         <span class="photo__frame">
           <img src="assets/foto-2.jpg" data-fallback="assets/placeholder-2.svg" alt="Polaroid en blanco y negro" width="1000" height="1250">
         </span>
         <span class="photo__note">anteriores 22, sobrevivimos</span>
       </button>
 
-      <button class="sticker sticker--bowling bounce-slow" id="bowling" type="button" data-stick style="--i:11" aria-label="Bola de boliche. Tocá para largar confeti.">
+      <button class="globos" id="num23" type="button" data-stick style="--i:14" aria-label="Globos dorados 23. Tocá para largar confeti.">
+        <svg viewBox="0 0 330 270" aria-hidden="true"><use href="#ic-globos"/></svg>
+      </button>
+      <!-- Para usar tu propia imagen en vez del SVG, descomentá esta línea:
+      <img class="globos__png" src="assets/globos-23.png" alt="23 en globos dorados">
+      -->
+
+      <svg class="deco deco--kiss-bottom" viewBox="0 0 60 42" data-stick style="--i:15" aria-hidden="true"><use href="#ic-kiss"/></svg>
+
+      <button class="bowling bounce-slow" id="bowling" type="button" data-stick style="--i:16" aria-label="Bola de boliche. Tocá para largar confeti.">
         <svg viewBox="0 0 100 100" aria-hidden="true"><use href="#ic-bowling"/></svg>
       </button>
     </section>
 
-    <section class="info" data-stick style="--i:12" aria-label="Datos del evento">
-      <div class="info__grid">
-        <p class="info__line"><span class="info__key">CUÁNDO</span><strong>Sábado 19 de diciembre</strong></p>
-        <p class="info__line"><span class="info__key">HORA</span><strong>12:00 hs PUNTUAL</strong></p>
-      </div>
+    <section class="info" data-stick style="--i:17" aria-label="Datos del evento">
+      <p class="date-line">
+        <strong>Sábado 19 de diciembre</strong>
+        <span class="date-line__sep" aria-hidden="true">|</span>
+        <strong>12:00 hs</strong>
+      </p>
 
       <p class="highlight-note">
-        Tienen que estar a las 12 hs así aprovechamos el índice UV al máximo
+        Tienen que estar a las 12 hs así aprovechamos el índice UV bien heavy como le gusta a la cumpleañera
         <svg class="marker-circle" viewBox="0 0 340 130" preserveAspectRatio="none" aria-hidden="true">
           <path d="M328 44c-30-30-105-43-184-36C78 16 22 34 12 68c-9 30 26 52 88 55 74 4 168-6 218-29 14-7 19-24 10-50" pathLength="100"/>
-          <path d="M320 51c-34-24-100-34-176-28-71 6-118 23-121 49" pathLength="100" opacity=".5"/>
+          <path d="M320 51c-34-24-100-34-176-28-71 6-118 23-121 49" pathLength="100" opacity=".55"/>
         </svg>
       </p>
 
       <p class="info__bring"><span class="info__key">QUÉ TRAER (OBLIGATORIO)</span> Malla y alcohol.</p>
     </section>
 
-    <section class="ticket" data-stick style="--i:13" aria-label="Cuenta regresiva e índice UV">
-      <div class="ticket__head">
-        <span>ETIQUETA TÉRMICA Nº 23</span>
-        <span id="ticketStatus">EN CAMINO</span>
-      </div>
-
+    <section class="ticket" data-stick style="--i:18" aria-label="Cuenta regresiva e índice UV">
       <p class="ticket__sub">FALTAN</p>
       <div class="countdown" role="timer" aria-label="Tiempo restante para el evento">
         <div class="countdown__cell"><span class="countdown__num" id="cdDays">--</span><span class="countdown__label">DÍAS</span></div>
@@ -195,12 +289,12 @@
         <div class="uv__bar" aria-hidden="true">
           <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
         </div>
-        <p class="uv__note">modo lagartija · no olvides el protector</p>
+        <p class="uv__note">igual no te olvides el protector</p>
       </div>
     </section>
 
-    <section class="checklist" data-stick style="--i:14" aria-label="Checklist de lo que tenés que traer">
-      <h2 class="checklist__title">Checklist de supervivencia</h2>
+    <section class="checklist" data-stick style="--i:19" aria-label="Qué traer">
+      <h2 class="checklist__title">Qué traer</h2>
 
       <button class="check-item" type="button" aria-pressed="false">
         <svg class="check-box" viewBox="0 0 40 40" aria-hidden="true">
@@ -218,25 +312,37 @@
         <span class="check-item__label">Alcohol</span>
       </button>
 
+      <button class="check-item check-item--long" type="button" aria-pressed="false">
+        <svg class="check-box" viewBox="0 0 40 40" aria-hidden="true">
+          <path class="check-box__box" d="M6 7c10-2 21-2 29 0 2 10 2 20 0 27-10 2-21 2-29 0C4 24 4 15 6 7Z" pathLength="100"/>
+          <path class="check-box__mark" d="M9 21c5 0 8 6 10 10 5-9 9-14 14-19" pathLength="100"/>
+        </svg>
+        <span class="check-item__label">Birra (porque a la cumpleañera le gusta la birra)</span>
+      </button>
+
       <p class="pase" id="pase" role="status">Listo, ya tenés pase libre a la pile</p>
     </section>
 
-    <section class="actions" data-stick style="--i:15" aria-label="Ubicación y confirmación">
+    <section class="actions" data-stick style="--i:20" aria-label="Ubicación y confirmación">
       <a class="btn btn--maps" href="https://www.google.com/maps?q=-34.3558536,-58.8622600&amp;entry=gps&amp;lucs=,94259549,94275415,94284487,94224825,94227247,94227248,94231188,94280568,47071704,47069508,94218641,94282134,94203019,47084304,94286869&amp;g_ep=CAISEjI1LjQ3LjAuODMzNTQyOTMwMBgAINeCAyqHASw5NDI1OTU0OSw5NDI3NTQxNSw5NDI4NDQ4Nyw5NDIyNDgyNSw5NDIyNzI0Nyw5NDIyNzI0OCw5NDIzMTE4OCw5NDI4MDU2OCw0NzA3MTcwNCw0NzA2OTUwOCw5NDIxODY0MSw5NDI4MjEzNCw5NDIwMzAxOSw0NzA4NDMwNCw5NDI4Njg2OUICQVI%3D&amp;skid=0115b0b5-5227-4253-8e62-c6d3d20d5289&amp;g_st=iw" target="_blank" rel="noopener noreferrer">
-        <span aria-hidden="true">📍</span> Ver ubicación en Maps
+        <svg class="btn__pin" viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-pin"/></svg>
+        Ver ubicación en Maps
       </a>
 
-      <a class="btn btn--rsvp" id="rsvp" href="#" target="_blank" rel="noopener noreferrer">
+      <a class="btn btn--rsvp" id="rsvp" href="https://wa.me/?text=Hola%20Abru!%20Confirmo%20que%20voy%20a%20tus%2023%20a%20las%2012hs%20a%20aprovechar%20el%20%C3%ADndice%20UV" target="_blank" rel="noopener noreferrer">
         Confirmar asistencia
         <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-sparkle"/></svg>
       </a>
-      <p class="actions__hint">Te abre el chat con el mensaje listo: solo dale enviar.</p>
+
+      <p class="actions__hint">
+        Al tocar el botón se abre WhatsApp: tocá directamente <strong>mi contacto</strong> y se manda la confirmación al toque.
+      </p>
     </section>
 
-    <footer class="footer" data-stick style="--i:16">
-      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-sparkle"/></svg>
-      Abru · 23 · malla y alcohol
-      <svg viewBox="0 0 40 40" aria-hidden="true"><use href="#ic-sparkle"/></svg>
+    <footer class="footer" data-stick style="--i:21">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"/></svg>
+      abru's poolparty
+      <svg viewBox="0 0 24 24" aria-hidden="true"><use href="#ic-star"/></svg>
     </footer>
   </main>
 

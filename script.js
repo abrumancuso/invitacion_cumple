@@ -1,13 +1,10 @@
 /* =========================================================
-   ABRU'S 23 — interacciones vanilla
+   ABRU'S 23 — POOL PARTY
+   Interacciones vanilla. Sin backend, sin número hardcodeado.
    ========================================================= */
 
 (() => {
   'use strict';
-
-  /* ⬇️ REEMPLAZÁ ESTE VALOR por tu número con código 549 (sin + ni espacios).
-     Ejemplo: '5491122334455'                                            */
-  const WHATSAPP_NUMBER = '549XXXXXXXXXX';
 
   const EVENT_ISO = '2026-12-19T12:00:00-03:00';
   const RSVP_TEXT = 'Hola Abru! Confirmo que voy a tus 23 a las 12hs a aprovechar el índice UV';
@@ -16,7 +13,7 @@
   const $ = (selector) => document.querySelector(selector);
   const $$ = (selector) => Array.from(document.querySelectorAll(selector));
 
-  /* Entrada tipo scrapbook --------------------------------------- */
+  /* Entrada tipo collage --------------------------------------- */
   const startEntrance = () => {
     requestAnimationFrame(() => requestAnimationFrame(() => {
       document.body.classList.add('is-loaded');
@@ -29,7 +26,7 @@
     startEntrance();
   }
 
-  /* Placeholders de fotos ---------------------------------------- */
+  /* Placeholders de fotos -------------------------------------- */
   const applyFallback = (img) => {
     if (img.dataset.fallbackDone || !img.dataset.fallback) return;
     img.dataset.fallbackDone = 'true';
@@ -37,12 +34,11 @@
   };
 
   $$('img[data-fallback]').forEach((img) => {
-    // El error puede dispararse antes de que este script (defer) corra.
     if (img.complete && img.naturalWidth === 0) applyFallback(img);
     img.addEventListener('error', () => applyFallback(img));
   });
 
-  /* Cuenta regresiva --------------------------------------------- */
+  /* Cuenta regresiva ------------------------------------------- */
   const target = new Date(EVENT_ISO).getTime();
   const cells = {
     days: $('#cdDays'),
@@ -50,7 +46,7 @@
     mins: $('#cdMins'),
     secs: $('#cdSecs')
   };
-  const status = $('#ticketStatus');
+  const ticketSub = $('.ticket__sub');
   const pad = (n) => String(n).padStart(2, '0');
 
   const tick = () => {
@@ -67,7 +63,7 @@
     cells.secs.textContent = pad(secs);
 
     if (remaining === 0) {
-      status.textContent = '¡ES HORA!';
+      if (ticketSub) ticketSub.textContent = '¡ES HORA!';
       clearInterval(interval);
     }
   };
@@ -75,9 +71,9 @@
   const interval = setInterval(tick, 1000);
   tick();
 
-  /* Confeti ------------------------------------------------------ */
+  /* Confeti ---------------------------------------------------- */
   const confettiLayer = $('#confettiLayer');
-  const colors = ['#D91E36', '#F279A6', '#C6D3DB', '#A9D8E8', '#FFFDF8', '#181818'];
+  const colors = ['#2391FF', '#FFF83F', '#FFCD54', '#F70063', '#FFFFFF', '#1A1A1A'];
 
   const burst = (origin, amount = 18) => {
     if (REDUCED_MOTION || !origin || !confettiLayer) return;
@@ -108,7 +104,7 @@
   $('#num23')?.addEventListener('click', (event) => burst(event.currentTarget, 22));
   $('#bowling')?.addEventListener('click', (event) => burst(event.currentTarget, 16));
 
-  /* Notas escondidas detrás de las fotos ------------------------- */
+  /* Notas detrás de las fotos ---------------------------------- */
   $$('.photo').forEach((photo) => {
     photo.addEventListener('click', () => {
       const revealed = photo.classList.toggle('is-revealed');
@@ -116,7 +112,7 @@
     });
   });
 
-  /* Checklist ---------------------------------------------------- */
+  /* Checklist (3 opciones) ------------------------------------- */
   const checkItems = $$('.check-item');
   const pase = $('#pase');
 
@@ -134,18 +130,10 @@
     });
   });
 
-  /* RSVP por WhatsApp ------------------------------------------- */
+  /* RSVP: WhatsApp con texto precargado ------------------------ */
   const rsvp = $('#rsvp');
-  const isValidNumber = /^549\d{10}$/.test(WHATSAPP_NUMBER);
-  const encodedText = encodeURIComponent(RSVP_TEXT);
-
-  if (isValidNumber) {
-    rsvp.href = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedText}`;
-  } else {
-    // Sin número cargado: igual abre WhatsApp con el texto listo para compartir.
-    rsvp.href = `https://wa.me/?text=${encodedText}`;
-    console.warn('RSVP: cargá tu número en WHATSAPP_NUMBER en script.js (formato 549...).');
+  if (rsvp) {
+    rsvp.href = `https://wa.me/?text=${encodeURIComponent(RSVP_TEXT)}`;
+    rsvp.addEventListener('click', () => burst(rsvp, 8));
   }
-
-  rsvp?.addEventListener('click', () => burst(rsvp, 8));
 })();
