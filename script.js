@@ -73,7 +73,7 @@
 
   /* Confeti ---------------------------------------------------- */
   const confettiLayer = $('#confettiLayer');
-  const colors = ['#5003C0', '#AB03A9', '#FF467A', '#FFD51E', '#FFF3A1', '#FFFFFF'];
+  const colors = ['#007DCC', '#FFB900', '#D10056', '#B2054C', '#FFF3B0', '#FFFFFF'];
 
   const burst = (origin, amount = 18) => {
     if (REDUCED_MOTION || !origin || !confettiLayer) return;
@@ -114,7 +114,6 @@
   }
 
   num23?.addEventListener('click', (event) => burst(event.currentTarget, 22));
-  $('#bowling')?.addEventListener('click', (event) => burst(event.currentTarget, 16));
 
   /* Notas detrás de las fotos ---------------------------------- */
   $$('.photo').forEach((photo) => {

@@ -18,8 +18,8 @@ Subí esta carpeta a GitHub y activá **Settings → Pages → Deploy from a bra
 
 ## Estructura
 
-- `index.html` — marca, metatags OG, stickers SVG limpios (sin trazos negros), 23 tipográfico y comentarios de assets.
-- `styles.css` — paleta violeta `#5003C0`, magenta `#AB03A9`, coral `#FF467A`, dorado `#FFD51E` sobre papel `#F6F1E9`; Fredoka, Syne, Playfair Display y Courier Prime.
+- `index.html` — marca, metatags OG, póster editorial sin dibujitos SVG, 23 tipográfico y comentarios de assets.
+- `styles.css` — paleta `#007DCC`, `#FFB900`, `#D10056`, `#B2054C` sobre papel `#F7F3EC`; Montserrat, Playfair Display y Courier Prime.
 - `script.js` — cuenta regresiva, checklist de 3 opciones, confeti y armado del link de WhatsApp.
 - `assets/` — fotos, placeholders y README.
 

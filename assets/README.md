@@ -7,7 +7,7 @@ Pisá estos archivos con los mismos nombres. No hace falta tocar `index.html`.
 | Archivo | Medidas sugeridas | Formato | Dónde aparece |
 | --- | --- | --- | --- |
 | `foto-chica.png` | 900 × 1200 px | PNG o JPG, blanco y negro | Tira izquierda |
-| `foto-1.jpg` | 1200 × 1200 px | JPG, fondo blanco liso | Recorte central con sombra |
+| `foto-1.jpg` | 1200 × 1200 px | JPG, fondo blanco liso | Foto central con marco blanco |
 | `foto-2.jpg` | 1000 × 1250 px | JPG, blanco y negro | Polaroid abajo |
 
 El CSS aplica `grayscale(1) contrast(1.3)`, así que no hace falta convertirlas a blanco y negro a mano.
