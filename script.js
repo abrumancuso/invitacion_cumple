@@ -73,7 +73,7 @@
 
   /* Confeti ---------------------------------------------------- */
   const confettiLayer = $('#confettiLayer');
-  const colors = ['#2391FF', '#FFF83F', '#FFCD54', '#F70063', '#FFFFFF', '#1A1A1A'];
+  const colors = ['#5003C0', '#AB03A9', '#FF467A', '#FFD51E', '#FFF3A1', '#FFFFFF'];
 
   const burst = (origin, amount = 18) => {
     if (REDUCED_MOTION || !origin || !confettiLayer) return;
@@ -101,7 +101,19 @@
     }
   };
 
-  $('#num23')?.addEventListener('click', (event) => burst(event.currentTarget, 22));
+  /* 23: si el usuario agrega assets/globos-23.png, se usa solo. */
+  const num23 = $('#num23');
+  const num23Png = $('#num23Png');
+  if (num23 && num23Png?.dataset.src) {
+    const probe = new Image();
+    probe.addEventListener('load', () => {
+      num23Png.src = num23Png.dataset.src;
+      num23.classList.add('has-png');
+    }, { once: true });
+    probe.src = num23Png.dataset.src;
+  }
+
+  num23?.addEventListener('click', (event) => burst(event.currentTarget, 22));
   $('#bowling')?.addEventListener('click', (event) => burst(event.currentTarget, 16));
 
   /* Notas detrás de las fotos ---------------------------------- */

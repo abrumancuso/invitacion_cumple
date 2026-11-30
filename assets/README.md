@@ -14,16 +14,10 @@ El CSS aplica `grayscale(1) contrast(1.3)`, así que no hace falta convertirlas 
 
 ## Globos 23 (opcional)
 
-Hoy el "23" se dibuja con un SVG inline con gradientes dorados. Si querés usar tu propia imagen:
+Hoy el "23" es tipografía editorial con relleno dorado en CSS. Para usar tus propios globos reales:
 
 1. Guardá `globos-23.png` acá (sugerido: **1200 × 1000 px**, fondo transparente).
-2. En `index.html`, descomentá la línea:
-
-```html
-<img class="globos__png" src="assets/globos-23.png" alt="23 en globos dorados">
-```
-
-Está justo debajo del botón `#num23`. Si usás el PNG, conviene ocultar el botón SVG para que no se superpongan.
+2. Listo: `script.js` detecta el archivo y reemplaza el texto automáticamente. No hay que tocar el HTML.
 
 ## Placeholders
 
