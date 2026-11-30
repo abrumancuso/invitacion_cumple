@@ -13,13 +13,13 @@ Subí esta carpeta a GitHub y activá **Settings → Pages → Deploy from a bra
 ## Antes de compartir
 
 1. **Fotos:** pisá `assets/foto-chica.png`, `assets/foto-1.jpg` y `assets/foto-2.jpg`. Mirá `assets/README.md`.
-2. **Globos 23:** por defecto son un SVG dorado. Si querés tu PNG, agregá `assets/globos-23.png` y descomentá el `<img>` en `index.html`.
+2. **Globos 23:** por defecto son paths SVG dorados inline (sin fuentes ni `<use>`). Si querés tu PNG, agregá `assets/globos-23.png` y descomentá el `<img>` en `index.html`.
 3. **Confirmación:** el botón abre WhatsApp con el mensaje precargado usando `https://wa.me/?text=...`. El invitado elige el contacto y envía. Sin número hardcodeado.
 
 ## Estructura
 
 - `index.html` — marca, metatags OG, stickers SVG globos/estrellas/besos/banderines y comentarios de assets.
-- `styles.css` — paleta azul `#2391FF`, amarillo `#FFF83F`, dorado `#FFCD54`, fucsia `#F70063` sobre papel `#F5F1E8`.
+- `styles.css` — paleta azul `#2391FF`, amarillo `#FFF83F`, dorado `#FFCD54`, fucsia `#F70063` sobre papel `#F5F1E8`; tipografía Fredoka (divertida), Montserrat/Playfair (titulares) y Courier Prime (Maps).
 - `script.js` — cuenta regresiva, checklist de 3 opciones, confeti y armado del link de WhatsApp.
 - `assets/` — fotos, placeholders y README.
 
