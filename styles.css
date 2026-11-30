@@ -321,8 +321,6 @@ body.is-loaded .poster .badge23:active,
   z-index: 9;
   filter: drop-shadow(1px 2px 1px rgba(24,19,26,.25));
 }
-.micro--uv { --r: 9deg; top: 168px; right: 2px; transform: rotate(var(--r)); background: var(--gold); }
-.micro--byob { --r: -8deg; top: 296px; left: 0; transform: rotate(var(--r)); background: var(--magenta); color: var(--white); }
 .micro--hour { --r: 6deg; top: 374px; right: 12px; transform: rotate(var(--r)); background: var(--blue); color: var(--white); }
 .micro--spark {
   padding: 0;

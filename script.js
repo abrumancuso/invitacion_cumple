@@ -12,7 +12,7 @@
   // ⬇️ ACÁ VA TU NÚMERO: código país + código de área + número, sin + ni espacios.
   // Ejemplo: '5491122334455'. Si lo dejás vacío, el botón abre el compartir
   // de WhatsApp para que el invitado elija tu contacto.
-  const WHATSAPP_NUMBER = '';
+  const WHATSAPP_NUMBER = '5491127051150';
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = (selector) => document.querySelector(selector);
