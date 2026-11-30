@@ -8,11 +8,11 @@
   - assets/foto-1.jpg
   - assets/foto-2.jpg
 
-  23: badge die-cut en CSS. Si ponés assets/globos-23.png, el JS
-  detecta el archivo y reemplaza el número automáticamente.
+  23: sticker integrado al título. Si ponés assets/globos-23.png,
+  el JS detecta el archivo y reemplaza el número automáticamente.
 
-  WHATSAPP: https://wa.me/?text=... con mensaje precargado.
-  Sin backend, sin número hardcodeado.
+  WHATSAPP: poné tu número en WHATSAPP_NUMBER dentro de script.js
+  para ir directo a tu chat. Sin número, abre el compartir de WhatsApp.
   ============================================================
 -->
 <html lang="es-AR">
@@ -51,11 +51,15 @@
 
   <main class="poster" id="poster">
     <header class="hero">
-      <p class="hero__tag" data-stick style="--i:0">ABRU CUMPLE <span aria-hidden="true">•</span> 19.12</p>
+      <p class="hero__tag" data-stick style="--i:0">Abru's Poolparty</p>
 
       <h1 class="hero__title" data-stick style="--i:1">
         <span class="hero__word hero__word--pool">POOL</span>
         <span class="hero__word hero__word--party">PARTY</span>
+        <button class="badge23" id="num23" type="button" data-stick style="--i:2" aria-label="23. Tocá para largar confeti.">
+          <span class="badge23__num" aria-hidden="true">23</span>
+          <img class="badge23__png" id="num23Png" data-src="assets/globos-23.png" alt="" aria-hidden="true">
+        </button>
       </h1>
 
       <section class="collage" aria-label="Collage de fotos y 23">
@@ -64,31 +68,23 @@
           <span class="tape tape--two" aria-hidden="true"></span>
           <span class="tape tape--three" aria-hidden="true"></span>
 
-          <button class="photo photo--strip" type="button" data-stick style="--i:2" aria-pressed="false" aria-label="Foto tira. Tocá para ver la nota.">
+          <button class="photo photo--strip" type="button" data-stick style="--i:3" aria-pressed="false" aria-label="Foto tira. Tocá para despegarla.">
             <span class="photo__frame">
               <img src="assets/foto-chica.png" data-fallback="assets/placeholder-chica.svg" alt="Retrato en blanco y negro de la cumpleañera" width="900" height="1200">
               <span class="photo__perf" aria-hidden="true"></span>
             </span>
-            <span class="photo__note">yo eligiendo la malla 💅</span>
           </button>
 
-          <button class="photo photo--cutout" type="button" data-stick style="--i:3" aria-pressed="false" aria-label="Foto central. Tocá para ver la nota.">
+          <button class="photo photo--cutout" type="button" data-stick style="--i:4" aria-pressed="false" aria-label="Foto central. Tocá para despegarla.">
             <span class="photo__frame photo__frame--square">
               <img src="assets/foto-1.jpg" data-fallback="assets/placeholder-1.svg" alt="Foto en blanco y negro recortada" width="1200" height="1200">
             </span>
-            <span class="photo__note">no te olvides del protector</span>
           </button>
 
-          <button class="photo photo--polaroid" type="button" data-stick style="--i:4" aria-pressed="false" aria-label="Polaroid. Tocá para ver la nota.">
+          <button class="photo photo--polaroid" type="button" data-stick style="--i:5" aria-pressed="false" aria-label="Polaroid. Tocá para despegarla.">
             <span class="photo__frame">
               <img src="assets/foto-2.jpg" data-fallback="assets/placeholder-2.svg" alt="Polaroid en blanco y negro" width="1000" height="1250">
             </span>
-            <span class="photo__note">anteriores 22, sobrevivimos</span>
-          </button>
-
-          <button class="badge23" id="num23" type="button" data-stick style="--i:5" aria-label="23 dorado. Tocá para largar confeti.">
-            <span class="badge23__num" aria-hidden="true">23</span>
-            <img class="badge23__png" id="num23Png" data-src="assets/globos-23.png" alt="" aria-hidden="true">
           </button>
 
           <span class="micro micro--uv" data-stick style="--i:6">UV 11+</span>
@@ -133,28 +129,31 @@
       <path d="M0 0V16Q36 28 72 18T144 18T216 18T288 18T360 18T430 22V0Z" fill="#F7F3EC"/>
     </svg>
 
+    <div class="divider divider--scissors" aria-hidden="true"><span>✂ ✦ ✂ ✦ ✂</span></div>
+
     <section class="checklist" data-stick style="--i:12" aria-label="Qué traer">
       <h2 class="checklist__title">QUÉ TRAER <span aria-hidden="true">✦</span></h2>
 
-      <div class="checklist__tags">
-        <button class="check-item" type="button" aria-pressed="false">
-          <span class="check-item__label">Malla</span>
-          <span class="check-item__stamp" aria-hidden="true">LISTO ✓</span>
-        </button>
+      <div class="checklist__row">
+        <div class="checklist__tags">
+          <button class="check-item" type="button" aria-pressed="false">
+            <span class="check-item__label">Malla</span>
+            <span class="check-item__stamp" aria-hidden="true">LISTO ✓</span>
+          </button>
 
-        <button class="check-item" type="button" aria-pressed="false">
-          <span class="check-item__label">Alcohol</span>
-          <span class="check-item__stamp" aria-hidden="true">LISTO ✓</span>
-        </button>
+          <button class="check-item" type="button" aria-pressed="false">
+            <span class="check-item__label">Alcohol</span>
+            <span class="check-item__stamp" aria-hidden="true">LISTO ✓</span>
+          </button>
+        </div>
 
-        <button class="check-item check-item--long" type="button" aria-pressed="false">
-          <span class="check-item__label">Birra (porque a la cumpleañera le gusta la birra)</span>
-          <span class="check-item__stamp" aria-hidden="true">LISTO ✓</span>
-        </button>
+        <p class="birra-note">a la cumpleanera le gusta la birra</p>
       </div>
 
       <p class="pase" id="pase" role="status">Listo, ya tenés pase libre a la pile</p>
     </section>
+
+    <div class="divider divider--doodle" aria-hidden="true"><span>✦ ~ ✿ ~ ✦ ~ ✿ ~ ✦</span></div>
 
     <section class="actions" data-stick style="--i:13" aria-label="Ubicación y confirmación">
       <a class="btn btn--maps" href="https://www.google.com/maps?q=-34.3558536,-58.8622600&amp;entry=gps&amp;lucs=,94259549,94275415,94284487,94224825,94227247,94227248,94231188,94280568,47071704,47069508,94218641,94282134,94203019,47084304,94286869&amp;g_ep=CAISEjI1LjQ3LjAuODMzNTQyOTMwMBgAINeCAyqHASw5NDI1OTU0OSw5NDI3NTQxNSw5NDI4NDQ4Nyw5NDIyNDgyNSw5NDIyNzI0Nyw5NDIyNzI0OCw5NDIzMTE4OCw5NDI4MDU2OCw0NzA3MTcwNCw0NzA2OTUwOCw5NDIxODY0MSw5NDI4MjEzNCw5NDIwMzAxOSw0NzA4NDMwNCw5NDI4Njg2OUICQVI%3D&amp;skid=0115b0b5-5227-4253-8e62-c6d3d20d5289&amp;g_st=iw" target="_blank" rel="noopener noreferrer">

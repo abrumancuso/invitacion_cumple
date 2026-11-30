@@ -8,6 +8,11 @@
 
   const EVENT_ISO = '2026-12-19T12:00:00-03:00';
   const RSVP_TEXT = 'Hola Abru! Confirmo que voy a tus 23 a las 12hs a aprovechar el índice UV';
+
+  // ⬇️ ACÁ VA TU NÚMERO: código país + código de área + número, sin + ni espacios.
+  // Ejemplo: '5491122334455'. Si lo dejás vacío, el botón abre el compartir
+  // de WhatsApp para que el invitado elija tu contacto.
+  const WHATSAPP_NUMBER = '';
   const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
   const $ = (selector) => document.querySelector(selector);
@@ -145,7 +150,8 @@
   /* RSVP: WhatsApp con texto precargado ------------------------ */
   const rsvp = $('#rsvp');
   if (rsvp) {
-    rsvp.href = `https://wa.me/?text=${encodeURIComponent(RSVP_TEXT)}`;
+    const waBase = WHATSAPP_NUMBER ? `https://wa.me/${WHATSAPP_NUMBER}` : 'https://wa.me';
+    rsvp.href = `${waBase}?text=${encodeURIComponent(RSVP_TEXT)}`;
     rsvp.addEventListener('click', () => burst(rsvp, 8));
   }
 })();

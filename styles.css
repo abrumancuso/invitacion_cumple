@@ -72,6 +72,46 @@ body.is-loaded .poster [data-stick] {
   transition-delay: calc(var(--i, 0) * 55ms);
 }
 
+/* ---------- Capa decorativa por sección (estilo portfolio) ------
+   Sólo decoración: aria-hidden en el HTML, pointer-events:none. */
+.hero::before,
+.feature::before,
+.checklist::before,
+.actions::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  user-select: none;
+}
+
+.hero::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cg fill='none' stroke='%2318131A' stroke-width='1.3' stroke-linecap='round'%3E%3Cpath d='M28 24l3 9 9 3-9 3-3 9-3-9-9-3 9-3z'/%3E%3Cpath d='M138 60l2 6 6 2-6 2-2 6-2-6-6-2 6-2z'/%3E%3Cpath d='M150 140l3 7 7 3-7 3-3 7-3-7-7-3 7-3z'/%3E%3Ccircle cx='86' cy='112' r='2'/%3E%3C/g%3E%3Cg fill='%23D10056' opacity='.7'%3E%3Ccircle cx='60' cy='90' r='1.6'/%3E%3Ccircle cx='120' cy='150' r='1.4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 180px 180px;
+  opacity: .14;
+}
+
+.feature::before {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cg fill='none' stroke='%23FFB900' stroke-width='1.4' stroke-linecap='round'%3E%3Cpath d='M26 30l3 8 8 3-8 3-3 8-3-8-8-3 8-3z'/%3E%3Cpath d='M120 96l4 10 10 4-10 4-4 10-4-10-10-4 10-4z'/%3E%3Ccircle cx='80' cy='74' r='2'/%3E%3C/g%3E%3Cg fill='%23FFF7E8' opacity='.65'%3E%3Ccircle cx='52' cy='120' r='1.5'/%3E%3Ccircle cx='140' cy='28' r='1.3'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: .22;
+}
+
+.checklist::before {
+  background-image:
+    radial-gradient(circle at 8% 12%, rgba(255,185,0,.3) 0 2px, transparent 3px),
+    radial-gradient(circle at 92% 86%, rgba(209,0,86,.18) 0 2px, transparent 3px);
+  background-size: 74px 74px, 96px 96px;
+  opacity: .8;
+}
+
+.actions::before {
+  background-image:
+    radial-gradient(ellipse 60% 50% at 10% 8%, rgba(0,125,204,.1), transparent 70%),
+    radial-gradient(ellipse 50% 40% at 90% 92%, rgba(209,0,86,.1), transparent 70%);
+}
+
 /* ---------- A. HERO -------------------------------------------- */
 .hero {
   position: relative;
@@ -176,22 +216,6 @@ body.is-loaded .poster [data-stick] {
   filter: grayscale(1) contrast(1.12);
 }
 
-.photo__note {
-  display: inline-block;
-  margin-top: 5px;
-  padding: 3px 7px;
-  background: var(--gold);
-  border: 1px solid var(--ink);
-  box-shadow: 2px 2px 0 var(--ink);
-  transform: rotate(-2deg);
-  color: var(--ink);
-  font-family: var(--mono);
-  font-size: 9px;
-  font-weight: 700;
-  line-height: 1.2;
-  white-space: nowrap;
-}
-
 .photo--strip {
   --r: -5deg;
   top: 6px; left: 6px;
@@ -226,12 +250,10 @@ body.is-loaded .poster [data-stick] {
   z-index: 4;
 }
 .photo--polaroid .photo__frame { height: 184px; }
-.photo--polaroid .photo__note { margin-left: 12px; transform: rotate(1.5deg); }
 
 /* La JS togglea .is-revealed al tocar cada foto: realce mínimo. */
 body.is-loaded .poster .photo.is-revealed,
 .photo.is-revealed { transform: rotate(var(--r, 0deg)) translateY(-5px); }
-.photo.is-revealed .photo__note { background: var(--blue); color: var(--white); }
 
 /* Cinta adhesiva translúcida ------------------------------------ */
 .tape {
@@ -250,45 +272,36 @@ body.is-loaded .poster .photo.is-revealed,
 .tape--two { top: 88px; right: 20px; transform: rotate(-6deg); }
 .tape--three { top: 224px; left: 132px; transform: rotate(5deg); }
 
-/* Badge 23 die-cut ---------------------------------------------- */
+/* 23 integrado al título: misma tipografía y paleta -------------- */
 .badge23 {
-  --r: -8deg;
-  position: absolute;
-  top: 196px; left: 132px;
-  width: 128px; height: 128px;
-  display: grid;
-  place-items: center;
-  padding: 0;
-  border: 4px solid var(--white);
-  border-radius: 50%;
-  outline: 1.5px solid var(--ink);
-  outline-offset: -1.5px;
-  background: var(--gold);
-  box-shadow: 5px 6px 0 var(--ink), 0 0 0 10px rgba(255,185,0,.18);
+  --r: -6deg;
+  display: inline-block;
+  margin: 0 0 0 8px;
+  padding: 0 4px;
+  border: 0;
+  background: none;
   transform: rotate(var(--r));
+  transform-origin: center bottom;
+  vertical-align: -6px;
   cursor: pointer;
-  z-index: 10;
+  z-index: 5;
   -webkit-tap-highlight-color: transparent;
-  animation: badge-float 4.5s ease-in-out infinite;
 }
 .badge23__num {
+  display: block;
   font-family: var(--display);
-  font-size: 62px;
-  line-height: 1;
-  color: var(--ink);
+  font-size: clamp(52px, 16vw, 68px);
+  line-height: .8;
   letter-spacing: -.04em;
-  transform: translateY(-2px);
+  color: var(--magenta);
+  -webkit-text-stroke: 1.5px var(--ink);
+  text-shadow: 4px 4px 0 var(--ink);
 }
-.badge23__png { display: none; width: 100%; height: auto; }
+.badge23__png { display: none; width: auto; height: 52px; }
 #num23.has-png .badge23__num { display: none; }
 #num23.has-png .badge23__png { display: block; }
 body.is-loaded .poster .badge23:active,
-.badge23:active { transform: rotate(var(--r)) translate(3px, 3px); box-shadow: 2px 3px 0 var(--ink); }
-
-@keyframes badge-float {
-  0%, 100% { margin-top: 0; }
-  50% { margin-top: -5px; }
-}
+.badge23:active { transform: rotate(var(--r)) translate(3px, 3px); }
 
 /* Micro-stickers ------------------------------------------------ */
 .micro {
@@ -339,6 +352,38 @@ body.is-loaded .poster .micro--spark:active,
 }
 .wave--into { margin-top: -2px; }
 .wave--out { margin-top: -1px; }
+
+/* Divisores dibujados, adaptados del portfolio. */
+.divider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 24px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.divider::before {
+  content: "";
+  position: absolute;
+  left: 18px;
+  right: 18px;
+  top: 50%;
+  border-top: 1.5px dashed var(--ink);
+  opacity: .35;
+}
+.divider span {
+  position: relative;
+  z-index: 1;
+  padding: 0 12px;
+  background: var(--paper);
+  color: var(--berry);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: .38em;
+  white-space: nowrap;
+}
+.divider--doodle span { color: var(--blue); letter-spacing: .28em; }
 
 /* ---------- B. BLOQUE FECHA / COUNTDOWN / UV ------------------- */
 .feature {
@@ -473,8 +518,9 @@ body.is-loaded .poster .micro--spark:active,
 /* ---------- C. CHECKLIST STICKERS ------------------------------ */
 .checklist {
   position: relative;
-  padding: 30px 20px 12px;
+  padding: 20px 20px 12px;
   background: var(--paper);
+  isolation: isolate;
 }
 .checklist__title {
   margin: 0 0 20px;
@@ -487,11 +533,46 @@ body.is-loaded .poster .micro--spark:active,
 }
 .checklist__title span { color: var(--gold); -webkit-text-stroke: 1px var(--ink); }
 
+.checklist__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 12px;
+}
 .checklist__tags {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: 14px 10px;
+}
+
+/* Notita al costado, en vez de una tercera casilla. */
+.birra-note {
+  position: relative;
+  flex: 1 1 130px;
+  max-width: 170px;
+  margin: 0;
+  padding: 11px 12px 12px;
+  transform: rotate(3deg);
+  background: var(--paper);
+  border: 1.5px dashed var(--berry);
+  box-shadow: var(--hard-sm);
+  color: var(--berry);
+  font-family: var(--mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.35;
+  text-align: center;
+}
+.birra-note::before {
+  content: "";
+  position: absolute;
+  top: -9px; left: 50%;
+  width: 52px; height: 16px;
+  transform: translateX(-50%) rotate(-5deg);
+  background: rgba(255,185,0,.65);
+  border-left: 1px dashed rgba(24,19,26,.45);
+  border-right: 1px dashed rgba(24,19,26,.45);
 }
 .check-item {
   position: relative;
@@ -513,7 +594,6 @@ body.is-loaded .poster .micro--spark:active,
 }
 .check-item:nth-child(1) { transform: rotate(-3deg); }
 .check-item:nth-child(2) { transform: rotate(2deg); }
-.check-item:nth-child(3) { transform: rotate(-1.5deg); }
 .check-item:hover { filter: brightness(1.02); }
 .check-item:focus-visible { outline: 3px dashed var(--blue); outline-offset: 4px; }
 .check-item:active { transform: translate(3px, 3px) rotate(0deg); box-shadow: 1px 1px 0 var(--ink); }
@@ -541,7 +621,6 @@ body.is-loaded .poster .micro--spark:active,
 .check-item[aria-pressed="true"] .check-item__label { text-decoration: line-through; text-decoration-thickness: 2px; text-decoration-color: var(--magenta); }
 .check-item.is-checked .check-item__stamp,
 .check-item[aria-pressed="true"] .check-item__stamp { opacity: 1; transform: rotate(12deg) scale(1); }
-.check-item--long { flex-basis: 100%; justify-content: center; text-align: center; font-size: 12px; }
 
 .pase {
   display: block;
@@ -567,8 +646,10 @@ body.is-loaded .poster .micro--spark:active,
 
 /* ---------- D. ACCIONES ---------------------------------------- */
 .actions {
-  padding: 28px 20px 40px;
+  position: relative;
+  padding: 18px 20px 40px;
   background: var(--paper);
+  isolation: isolate;
 }
 .btn {
   display: block;

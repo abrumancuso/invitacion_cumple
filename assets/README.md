@@ -14,4 +14,4 @@ Recomendaciones:
 - Para `foto-1.jpg`, si el fondo no es blanco liso, el efecto de recorte se pierde. Si podés, exportala como PNG con fondo transparente y cambiá la extensión en `index.html`.
 - Peso por imagen: hasta ~300 KB para que cargue rápido en celular. Podés pasarlas por `squoosh.app`.
 - Los SVG `placeholder-*.svg` son los que se ven mientras no estén las fotos reales. Si las subís, no se muestran nunca.
-- Si querés cambiar el mensaje de WhatsApp, editá `RSVP_TEXT` en `script.js`.
+- Si querés cambiar el mensaje de WhatsApp, editá `RSVP_TEXT` en `script.js`; tu número va en `WHATSAPP_NUMBER` del mismo archivo.
