@@ -4,23 +4,19 @@ Invitación web estática, mobile-first, sin backend ni build. HTML5 + CSS3 + Ja
 
 ## Ponerla online
 
-Subí esta carpeta a GitHub y activá **Settings → Pages → Deploy from a branch → main / root**, o importá el repo en Vercel con:
-
-- Framework Preset: **Other**
-- Build Command: vacío
-- Output Directory: `.`
+Subí esta carpeta completa a un repo de GitHub y activá **Settings → Pages → Deploy from a branch → main / root**. En Vercel podés arrastrar la carpeta directamente. No hay dependencias ni comandos de build.
 
 ## Antes de compartir
 
-1. **Fotos:** pisá `assets/foto-chica.png`, `assets/foto-1.jpg` y `assets/foto-2.jpg`. Mirá `assets/README.md`.
-2. **23:** por defecto es tipografía editorial con relleno dorado. Si agregás `assets/globos-23.png` (globos reales sin fondo), el JS lo detecta y reemplaza el texto automáticamente.
-3. **Confirmación:** el botón abre WhatsApp con el mensaje precargado usando `https://wa.me/?text=...`. El invitado elige el contacto y envía. Sin número hardcodeado.
+1. **Fotos:** pisá `assets/foto-chica.png`, `assets/foto-1.jpg` y `assets/foto-2.jpg`. Mirá `assets/README.md` para medidas y formato. Mientras no estén, se ven placeholders SVG.
+2. **WhatsApp:** el botón abre `https://wa.me/?text=...` con el mensaje precargado; el invitado elige tu contacto y envía. Sin número hardcodeado ni servidor.
+3. **Fecha:** la cuenta regresiva usa `2026-12-19T12:00:00-03:00` (sábado 19 de diciembre, 12 hs hora Argentina). Cambiala en `EVENT_ISO` si hace falta.
 
 ## Estructura
 
-- `index.html` — marca, metatags OG, póster editorial sin dibujitos SVG, 23 tipográfico y comentarios de assets.
-- `styles.css` — paleta `#007DCC`, `#FFB900`, `#D10056`, `#B2054C` sobre papel `#F7F3EC`; Montserrat, Playfair Display y Courier Prime.
-- `script.js` — cuenta regresiva, checklist de 3 opciones, confeti y armado del link de WhatsApp.
-- `assets/` — fotos, placeholders y README.
+- `index.html` — marca, metatags Open Graph, stickers SVG inline y comentario con specs de fotos.
+- `styles.css` — dirección de arte scrapbook/Y2K, grano SVG, layout y animaciones.
+- `script.js` — cuenta regresiva, checklist, confeti, revelado de notas y link de RSVP.
+- `assets/` — fotos y placeholders.
 
 Accesibilidad: animaciones desactivadas con `prefers-reduced-motion`, botones reales con `aria-pressed`, foco visible y `noscript` para que el collage no quede invisible.

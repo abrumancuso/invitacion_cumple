@@ -1,28 +1,17 @@
-# Assets
-
-## Fotos reemplazables
+# Reemplazar las fotos
 
 Pisá estos archivos con los mismos nombres. No hace falta tocar `index.html`.
 
 | Archivo | Medidas sugeridas | Formato | Dónde aparece |
 | --- | --- | --- | --- |
-| `foto-chica.png` | 900 × 1200 px | PNG o JPG, blanco y negro | Tira izquierda |
-| `foto-1.jpg` | 1200 × 1200 px | JPG, fondo blanco liso | Foto central con marco blanco |
-| `foto-2.jpg` | 1000 × 1250 px | JPG, blanco y negro | Polaroid abajo |
+| `foto-chica.png` | 900 × 1200 px | PNG con fondo transparente | Tira tipo cabina, arriba a la izquierda |
+| `foto-1.jpg` | 1200 × 1200 px | JPG, blanco y negro, fondo blanco liso | Recorte silueteado con sombra |
+| `foto-2.jpg` | 1000 × 1250 px | JPG, blanco y negro | Polaroid pegada con cinta, abajo |
 
-El CSS aplica `grayscale(1) contrast(1.3)`, así que no hace falta convertirlas a blanco y negro a mano.
+Recomendaciones:
 
-## Globos 23 (opcional)
-
-Hoy el "23" es tipografía editorial con relleno dorado en CSS. Para usar tus propios globos reales:
-
-1. Guardá `globos-23.png` acá (sugerido: **1200 × 1000 px**, fondo transparente).
-2. Listo: `script.js` detecta el archivo y reemplaza el texto automáticamente. No hay que tocar el HTML.
-
-## Placeholders
-
-Los `placeholder-*.svg` se muestran solo mientras faltan las fotos. No hace falta abrirlos ni editarlos.
-
-## WhatsApp
-
-El RSVP usa `https://wa.me/?text=...`: el invitado elige el contacto y aprieta enviar. No hay número hardcodeado ni backend.
+- Blanco y negro de **alto contraste** (el CSS ya aplica `grayscale(1) contrast(1.28)`; si la foto ya viene en B&W, se ve mejor todavía).
+- Para `foto-1.jpg`, si el fondo no es blanco liso, el efecto de recorte se pierde. Si podés, exportala como PNG con fondo transparente y cambiá la extensión en `index.html`.
+- Peso por imagen: hasta ~300 KB para que cargue rápido en celular. Podés pasarlas por `squoosh.app`.
+- Los SVG `placeholder-*.svg` son los que se ven mientras no estén las fotos reales. Si las subís, no se muestran nunca.
+- Si querés cambiar el mensaje de WhatsApp, editá `RSVP_TEXT` en `script.js`.
