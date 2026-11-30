@@ -73,7 +73,7 @@
 
   /* Confeti ---------------------------------------------------- */
   const confettiLayer = $('#confettiLayer');
-  const colors = ['#D91E36', '#F279A6', '#C6D3DB', '#A9D8E8', '#FFFDF8', '#181818'];
+  const colors = ['#D10056', '#B2054C', '#007DCC', '#FFB900', '#F7F3EC', '#18131A'];
 
   const burst = (origin, amount = 18) => {
     if (REDUCED_MOTION || !origin || !confettiLayer) return;
